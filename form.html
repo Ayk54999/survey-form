@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Create Lead / Service Enquiry Form</title>
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+(function(){
+  emailjs.init("RLyQHs3dJZLRv6rDu"); // 🔴 EmailJS Public Key
+})();
+</script>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+}
+.form-box {
+    width: 420px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+}
+label {
+    font-weight: bold;
+    margin-top: 10px;
+    display: block;
+}
+select, input, textarea, button {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+}
+.section {
+    display: none;
+}
+button {
+    background: #007bff;
+    color: white;
+    border: none;
+    margin-top: 15px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="form-box">
+<h2>Create Lead / Service Enquiry Form</h2>
+<p>Please fill the form. Our team will contact you soon.</p>
+
+<form id="leadForm">
+
+<label>Category *</label>
+<select id="category" onchange="showService(this.value)" required>
+<option value="">Select Category</option>
+<option value="Government Liaison">Government Liaison</option>
+<option value="Loans">Loans</option>
+<option value="Insurance">Insurance</option>
+<option value="IT">Information Technology</option>
+<option value="Investment">Investment Solutions</option>
+<option value="Other">Other Services</option>
+</select>
+
+<div id="serviceBox" class="section">
+<label>Select Service</label>
+<select id="service" required>
+<option value="">Select Service</option>
+</select>
+</div>
+
+<label>Full Name *</label>
+<input type="text" id="name" required>
+
+<label>Email *</label>
+<input type="email" id="email" required>
+
+<label>Mobile *</label>
+<input type="tel" id="mobile" pattern="[0-9]{10}" required>
+
+<label>Your Message</label>
+<textarea id="message"></textarea>
+
+<button type="submit">Submit</button>
+</form>
+</div>
+
+<script>
+const services = {
+ "Government Liaison": ["Fire Safety Certificate","GST Registration","Income Tax Return","MSME Udyam Registration","PAN Card","Pollution Certificate"],
+ "Loans": ["Business Loan","Car Loan","Credit Card","Education Loan","Gold Loan","Home Loan","Machinery Loan","Micro Finance","Mortgage Loan","Personal Loan"],
+ "Insurance": ["Equipment Insurance","General Insurance","Goods Insurance","Life Insurance","Medical Insurance","Property Insurance"],
+ "IT": ["Digital Marketing","Graphic Designing","Mobile App Development","Software Management","Web Development"],
+ "Investment": ["Fixed Deposit","Flexi Investment","Mutual Fund","NPS","RBI Saving Bond"],
+ "Other": ["Consultant Work","Old Vehicle Sell & Purchase","Property Sell & Purchase","Security Service"]
+};
+
+function showService(category){
+ let box = document.getElementById("serviceBox");
+ let select = document.getElementById("service");
+ select.innerHTML = "<option value=''>Select Service</option>";
+
+ services[category].forEach(service=>{
+   let opt = document.createElement("option");
+   opt.value = service;
+   opt.text = service;
+   select.appendChild(opt);
+ });
+
+ box.style.display = "block";
+}
+
+// 🔹 SUBMIT → EMAIL SEND
+document.getElementById("leadForm").addEventListener("submit", function(e){
+ e.preventDefault();
+
+ emailjs.send(
+   "service_kjqp3tq",        // ✅ Your Service ID
+   "template_0txreka",       // ✅ Your Template ID
+   {
+     category: category.value,
+     service: service.value,
+     name: name.value,
+     email: email.value,
+     mobile: mobile.value,
+     message: message.value
+   }
+ ).then(
+   function(){
+     alert("Form submitted successfully ✔ Email sent");
+     document.getElementById("leadForm").reset();
+     document.getElementById("serviceBox").style.display = "none";
+   },
+   function(error){
+     alert("Error: " + error.text);
+   }
+ );
+});
+</script>
+
+</body>
+</html>
